@@ -1,0 +1,171 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ChapterComplete } from "@/components/chapter-complete";
+import { SignupCard } from "@/components/signup-card";
+import { chapters, getChapter } from "@/lib/course";
+
+type Props = { params: Promise<{ chapter: string }> };
+
+export function generateStaticParams() {
+  return chapters.map((chapter) => ({ chapter: chapter.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { chapter: slug } = await params;
+  const chapter = getChapter(slug);
+  return { title: chapter ? `${chapter.title} | what-to-db` : "수업을 찾을 수 없어요" };
+}
+
+export default async function ChapterPage({ params }: Props) {
+  const { chapter: slug } = await params;
+  const chapter = getChapter(slug);
+  if (!chapter) notFound();
+
+  const index = chapters.findIndex((item) => item.slug === slug);
+  const previous = chapters[index - 1];
+  const next = chapters[index + 1];
+
+  return (
+    <article className="lesson-article">
+      <div className="lesson-kicker">
+        <span>CHAPTER {String(chapter.number).padStart(2, "0")}</span>
+        <span>{chapter.duration}</span>
+      </div>
+      <h1>{chapter.title}</h1>
+      <p className="lesson-intro">{chapter.description}</p>
+
+      <LessonBody slug={slug} />
+
+      <ChapterComplete slug={slug} />
+
+      <nav className="lesson-navigation" aria-label="챕터 이동">
+        {previous ? (
+          <Link href={`/learn/${previous.slug}`}><small>이전</small><strong>← {previous.title}</strong></Link>
+        ) : <span />}
+        {next ? (
+          <Link className="next" href={`/learn/${next.slug}`}><small>다음</small><strong>{next.title} →</strong></Link>
+        ) : (
+          <Link className="next" href="/"><small>과정 완료</small><strong>처음으로 돌아가기 →</strong></Link>
+        )}
+      </nav>
+    </article>
+  );
+}
+
+function LessonBody({ slug }: { slug: string }) {
+  if (slug === "database-basics") return <DatabaseBasics />;
+  if (slug === "supabase-setup") return <SupabaseSetup />;
+  if (slug === "connect-nextjs") return <ConnectNextjs />;
+  return <SignupLesson />;
+}
+
+function DatabaseBasics() {
+  return (
+    <div className="lesson-body">
+      <section>
+        <h2>데이터베이스는 정리된 보관함이에요</h2>
+        <p>회원 이름과 이메일을 메모장에 계속 적으면 나중에는 찾기 어려워져요. 데이터베이스는 같은 종류의 정보를 정해진 규칙에 맞춰 보관합니다.</p>
+        <div className="analogy-card"><span aria-hidden="true">💡</span><p><strong>엑셀 표를 떠올려보세요.</strong><br />가로 한 줄에는 한 사람의 정보가, 세로 한 칸에는 이름이나 이메일 같은 정보의 종류가 들어갑니다.</p></div>
+      </section>
+
+      <section>
+        <h2>세 가지 단어만 기억해요</h2>
+        <div className="term-grid">
+          <div><span>TABLE</span><strong>테이블</strong><p>같은 종류의 데이터를 모아둔 표</p></div>
+          <div><span>ROW</span><strong>행</strong><p>회원 한 명의 정보 묶음</p></div>
+          <div><span>COLUMN</span><strong>열</strong><p>이름, 이메일 같은 정보의 종류</p></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>표에서 직접 찾아볼까요?</h2>
+        <div className="simple-table-wrap">
+          <table><caption>회원 테이블 예시</caption><thead><tr><th>id</th><th>이름</th><th>이메일</th></tr></thead><tbody><tr><td>1</td><td>민지</td><td>minji@example.com</td></tr><tr><td>2</td><td>준호</td><td>junho@example.com</td></tr></tbody></table>
+        </div>
+        <div className="check-question"><span>확인 질문</span><p>준호의 정보는 몇 번째 행에 있나요?</p><details><summary>정답 보기</summary><p><strong>두 번째 행</strong>에 있어요. 회원 한 명의 정보 묶음이 행 하나입니다.</p></details></div>
+      </section>
+    </div>
+  );
+}
+
+function SupabaseSetup() {
+  return (
+    <div className="lesson-body">
+      <section>
+        <h2>Supabase는 무엇인가요?</h2>
+        <p>우리가 데이터베이스 서버를 처음부터 만들지 않아도, 온라인에서 데이터 저장과 회원 인증 기능을 사용할 수 있게 도와주는 서비스예요.</p>
+        <div className="three-flow"><div><span>나의 홈페이지</span><strong>가입 정보를 보냄</strong></div><i>→</i><div className="accent"><span>Supabase Auth</span><strong>사용자를 확인함</strong></div><i>→</i><div><span>데이터베이스</span><strong>사용자를 저장함</strong></div></div>
+      </section>
+
+      <section>
+        <h2>프로젝트를 준비해요</h2>
+        <ol className="instruction-list">
+          <li><span>1</span><div><strong>Supabase에 로그인하기</strong><p>supabase.com에서 계정을 만들고 대시보드로 이동해요.</p></div></li>
+          <li><span>2</span><div><strong>새 프로젝트 만들기</strong><p>New project 버튼을 누르고 프로젝트 이름과 비밀번호를 정해요.</p></div></li>
+          <li><span>3</span><div><strong>연결 정보 찾기</strong><p>프로젝트 설정에서 Project URL과 Publishable Key를 확인해요.</p></div></li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>두 가지 연결 정보</h2>
+        <div className="key-cards"><div><code>Project URL</code><strong>프로젝트 주소</strong><p>내 Supabase 프로젝트가 인터넷 어디에 있는지 알려줘요.</p></div><div><code>Publishable Key</code><strong>공개용 열쇠</strong><p>홈페이지에서 Supabase에 요청을 보낼 때 사용해요.</p></div></div>
+        <div className="warning-card"><span>주의</span><p><strong>service_role 키는 절대 홈페이지 코드에 넣지 마세요.</strong> 관리자 권한이 있는 비밀 열쇠입니다.</p></div>
+      </section>
+    </div>
+  );
+}
+
+function ConnectNextjs() {
+  return (
+    <div className="lesson-body">
+      <section>
+        <h2>먼저 환경변수 파일을 만들어요</h2>
+        <p>프로젝트 가장 바깥쪽에 <code>.env.local</code> 파일을 만들고 Supabase에서 확인한 두 값을 적습니다.</p>
+        <CodeBlock filename=".env.local" code={`NEXT_PUBLIC_SUPABASE_URL=https://프로젝트.supabase.co\nNEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=공개키`} />
+        <div className="word-list"><p><code>NEXT_PUBLIC_</code><span>홈페이지 화면에서 사용할 설정값이라는 표시</span></p><p><code>SUPABASE_URL</code><span>내 Supabase 프로젝트의 주소</span></p></div>
+      </section>
+
+      <section>
+        <h2>Supabase 연결 파일을 만들어요</h2>
+        <p><code>lib/supabase/client.ts</code>에 다음 코드를 작성합니다.</p>
+        <CodeBlock filename="lib/supabase/client.ts" code={`import { createClient } from '@supabase/supabase-js'\n\nexport const supabase = createClient(\n  process.env.NEXT_PUBLIC_SUPABASE_URL!,\n  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!\n)`} />
+        <div className="word-list"><p><code>createClient</code><span>홈페이지와 Supabase를 연결하는 도구</span></p><p><code>process.env</code><span>.env.local에 적어둔 값을 꺼내는 방법</span></p></div>
+      </section>
+
+      <section>
+        <h2>연결이 안 된다면?</h2>
+        <div className="checklist-card"><p><span>✓</span> 파일 이름이 정확히 <code>.env.local</code>인지 확인하기</p><p><span>✓</span> 값 앞뒤에 따옴표나 빈칸을 넣지 않았는지 확인하기</p><p><span>✓</span> 파일을 만든 뒤 개발 서버를 다시 시작하기</p></div>
+      </section>
+    </div>
+  );
+}
+
+function SignupLesson() {
+  return (
+    <div className="lesson-body">
+      <section>
+        <h2>회원가입 코드를 읽어봐요</h2>
+        <p>폼에서 받은 이메일과 비밀번호를 <code>signUp</code> 함수에 전달합니다.</p>
+        <CodeBlock filename="components/signup-card.tsx" code={`const { data, error } = await supabase.auth.signUp({\n  email,\n  password,\n})`} />
+        <div className="word-list"><p><code>signUp</code><span>새로운 사용자를 만드는 함수</span></p><p><code>await</code><span>Supabase에서 답이 올 때까지 기다리기</span></p><p><code>data / error</code><span>성공 결과와 실패 이유</span></p></div>
+      </section>
+
+      <section>
+        <h2>이제 직접 가입해보세요</h2>
+        <p>이름, 이메일, 6자 이상의 비밀번호를 입력하고 결과 메시지를 확인합니다.</p>
+        <div className="signup-practice"><SignupCard /></div>
+      </section>
+
+      <section>
+        <h2>저장된 사용자를 확인해요</h2>
+        <ol className="instruction-list compact"><li><span>1</span><div><strong>Supabase 대시보드 열기</strong></div></li><li><span>2</span><div><strong>Authentication 메뉴 선택</strong></div></li><li><span>3</span><div><strong>Users에서 가입 이메일 확인</strong></div></li></ol>
+        <div className="analogy-card"><span aria-hidden="true">✓</span><p><strong>여기까지 보이면 성공이에요.</strong><br />회원가입 폼의 정보가 Supabase Auth를 거쳐 새로운 사용자로 저장됐습니다.</p></div>
+      </section>
+    </div>
+  );
+}
+
+function CodeBlock({ filename, code }: { filename: string; code: string }) {
+  return <div className="lesson-code"><div><i /><i /><i /><span>{filename}</span></div><pre><code>{code}</code></pre></div>;
+}
