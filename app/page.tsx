@@ -1,4 +1,5 @@
 import { SignupCard } from "@/components/signup-card";
+import { LearningContent } from "@/components/learning-content";
 
 const curriculum = [
   { step: "01", title: "데이터 이해하기", description: "행과 열, 테이블의 구조를 배워요.", state: "done" },
@@ -19,10 +20,14 @@ export default function Home() {
           </span>
           <span>what-to-db</span>
         </a>
-        <div className="header-meta">
-          <span className="live-dot" aria-hidden="true" />
-          4주차 · 마지막 수업
-        </div>
+        <nav className="site-nav" aria-label="주요 메뉴">
+          <a href="#basics">기초 개념</a>
+          <a href="#practice">실습 순서</a>
+          <a href="#quiz">복습 퀴즈</a>
+        </nav>
+        <a className="header-cta" href="#signup-title">
+          실습 시작 <span aria-hidden="true">→</span>
+        </a>
       </header>
 
       <section className="hero shell" id="top">
@@ -80,23 +85,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="learn-section shell">
-        <div className="learn-card primary">
-          <span className="card-icon" aria-hidden="true">DB</span>
-          <div>
-            <span className="eyebrow">DATABASE</span>
-            <h2>회원 한 명은 어디에 저장될까요?</h2>
-            <p>
-              폼에 입력한 이메일은 Supabase Auth로 전달됩니다. 오늘은 브라우저,
-              인증 서버, 데이터베이스가 어떻게 이어지는지 눈으로 확인합니다.
-            </p>
-          </div>
-        </div>
-        <div className="learn-card quote-card">
-          <p>“코드를 외우는 수업이 아니라,<br />흐름을 이해하는 수업.”</p>
-          <span>what-to-db · beginner class</span>
-        </div>
-      </section>
+      <LearningContent />
 
       <footer className="site-footer shell">
         <span>what-to-db</span>
