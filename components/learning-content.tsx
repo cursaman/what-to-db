@@ -1,4 +1,5 @@
 import { QuizCard } from "@/components/quiz-card";
+import { SignupCard } from "@/components/signup-card";
 
 const signupCode = `const { data, error } = await supabase.auth.signUp({
   email,
@@ -106,6 +107,10 @@ export function LearningContent() {
             </table>
           </div>
         </div>
+        <div className="auth-table-note">
+          <span aria-hidden="true">꼭!</span>
+          <p><strong>위의 users 표는 개념을 이해하기 위한 예시예요.</strong> 실제 Supabase 회원가입 사용자는 일반 Table Editor가 아니라 <b>Authentication → Users</b>에서 확인합니다.</p>
+        </div>
       </section>
 
       <section className="flow-section">
@@ -195,6 +200,11 @@ export function LearningContent() {
               description="프로젝트 주소와 공개 키를 .env.local에 저장해요. NEXT_PUBLIC_은 브라우저에서 사용할 값이라는 뜻입니다."
               filename=".env.local"
               code={envCode}
+              explanations={[
+                ["NEXT_PUBLIC_", "홈페이지 화면에서도 사용할 수 있는 설정값이라는 표시"],
+                ["SUPABASE_URL", "내 Supabase 프로젝트의 인터넷 주소"],
+                ["PUBLISHABLE_KEY", "내 프로젝트에 연결할 때 사용하는 공개용 열쇠"],
+              ]}
             />
             <CodeLesson
               number="2"
@@ -202,6 +212,11 @@ export function LearningContent() {
               description="두 환경변수로 홈페이지와 나의 Supabase 프로젝트를 연결합니다. 이 코드는 한 번만 만들면 돼요."
               filename="lib/supabase/client.ts"
               code={clientCode}
+              explanations={[
+                ["createClient", "홈페이지와 Supabase를 연결하는 도구"],
+                ["process.env", ".env.local에 적어둔 값을 꺼내 읽는 방법"],
+                ["supabase", "다른 파일에서 회원가입을 요청할 때 사용할 연결 객체"],
+              ]}
             />
             <CodeLesson
               number="3"
@@ -209,14 +224,41 @@ export function LearningContent() {
               description="signUp에 이메일과 비밀번호를 전달합니다. await는 Supabase의 답이 올 때까지 기다리겠다는 뜻이에요."
               filename="components/signup-card.tsx"
               code={signupCode}
+              explanations={[
+                ["await", "Supabase에서 답이 올 때까지 잠시 기다리기"],
+                ["data", "회원가입이 성공했을 때 받은 결과"],
+                ["error", "회원가입이 실패했을 때 받은 이유"],
+                ["signUp", "이메일과 비밀번호로 새 사용자를 만드는 함수"],
+              ]}
             />
           </div>
         </div>
       </section>
 
+      <section className="try-section shell" id="try">
+        <div className="try-copy">
+          <span className="section-number">05</span>
+          <span className="eyebrow">TRY IT YOURSELF</span>
+          <h2>이제 직접 회원가입을 해봐요</h2>
+          <p>앞에서 배운 흐름을 떠올리며 오른쪽 폼을 작성해보세요. 입력한 정보는 Supabase Auth로 전달됩니다.</p>
+          <ol className="try-checklist">
+            <li><span>1</span><div><strong>이름과 이메일 입력</strong><p>연습에 사용할 정보를 입력해요.</p></div></li>
+            <li><span>2</span><div><strong>6자 이상의 비밀번호 입력</strong><p>비밀번호는 일반 테이블에 저장되지 않아요.</p></div></li>
+            <li><span>3</span><div><strong>회원가입 버튼 누르기</strong><p>성공 또는 이메일 확인 메시지를 읽어보세요.</p></div></li>
+            <li><span>4</span><div><strong>Supabase에서 결과 확인</strong><p>Authentication → Users로 이동해요.</p></div></li>
+          </ol>
+          <div className="word-help">
+            <strong>용어 도움말</strong>
+            <p><b>Auth</b> = 사용자가 누구인지 확인하고 가입·로그인을 처리하는 기능</p>
+            <p><b>Session</b> = 로그인 상태가 유지되고 있다는 표시</p>
+          </div>
+        </div>
+        <SignupCard />
+      </section>
+
       <section className="lesson-section shell trouble-section">
         <SectionTitle
-          number="05"
+          number="06"
           eyebrow="TROUBLESHOOTING"
           title="막혔다면 여기부터 확인하세요"
           description="오류는 실패가 아니라 확인할 위치를 알려주는 메시지입니다. 문구를 천천히 읽고 한 가지씩 확인해보세요."
@@ -245,7 +287,7 @@ export function LearningContent() {
       <section className="quiz-section" id="quiz">
         <div className="shell quiz-layout">
           <div className="quiz-intro">
-            <span className="section-number">06</span>
+            <span className="section-number">07</span>
             <span className="eyebrow">QUICK REVIEW</span>
             <h2>3문제로 오늘 배운 내용을 확인해요</h2>
             <p>틀려도 괜찮아요. 정답을 확인하며 핵심 개념을 한 번 더 기억해보세요.</p>
@@ -326,12 +368,14 @@ function CodeLesson({
   description,
   filename,
   code,
+  explanations,
 }: {
   number: string;
   title: string;
   description: string;
   filename: string;
   code: string;
+  explanations: Array<[term: string, meaning: string]>;
 }) {
   return (
     <article className="code-lesson">
@@ -345,6 +389,17 @@ function CodeLesson({
       <div className="code-window">
         <div className="code-bar"><i /><i /><i /><span>{filename}</span></div>
         <pre><code>{code}</code></pre>
+      </div>
+      <div className="code-breakdown">
+        <strong>한 줄씩 쉽게 읽기</strong>
+        <dl>
+          {explanations.map(([term, meaning]) => (
+            <div key={term}>
+              <dt>{term}</dt>
+              <dd>{meaning}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </article>
   );

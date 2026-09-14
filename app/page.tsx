@@ -1,4 +1,3 @@
-import { SignupCard } from "@/components/signup-card";
 import { LearningContent } from "@/components/learning-content";
 
 const curriculum = [
@@ -22,11 +21,12 @@ export default function Home() {
         </a>
         <nav className="site-nav" aria-label="주요 메뉴">
           <a href="#basics">기초 개념</a>
-          <a href="#practice">실습 순서</a>
+          <a href="#practice">따라 하기</a>
+          <a href="#try">직접 실습</a>
           <a href="#quiz">복습 퀴즈</a>
         </nav>
-        <a className="header-cta" href="#signup-title">
-          실습 시작 <span aria-hidden="true">→</span>
+        <a className="header-cta" href="#basics">
+          처음부터 배우기 <span aria-hidden="true">↓</span>
         </a>
       </header>
 
@@ -46,14 +46,32 @@ export default function Home() {
           <div className="concept-strip" aria-label="오늘 배울 핵심 개념">
             <span>오늘의 핵심</span>
             <ul>
-              <li>AUTH</li>
-              <li>USER</li>
-              <li>SESSION</li>
+              <li>인증 · AUTH</li>
+              <li>사용자 · USER</li>
+              <li>로그인 상태 · SESSION</li>
             </ul>
           </div>
         </div>
 
-        <SignupCard />
+        <aside className="beginner-card" aria-label="오늘 배울 내용 한눈에 보기">
+          <span className="eyebrow">TODAY&apos;S GOAL</span>
+          <h2>오늘은 이것 하나만<br />이해하면 성공이에요</h2>
+          <p className="goal-sentence">
+            <strong>회원가입</strong>은 입력한 정보를 확인한 뒤 데이터베이스에
+            새로운 사용자를 저장하는 과정이에요.
+          </p>
+          <div className="mini-flow" aria-label="입력, 확인, 저장 순서">
+            <div><span>1</span><strong>입력</strong><small>폼 작성</small></div>
+            <i aria-hidden="true">→</i>
+            <div><span>2</span><strong>확인</strong><small>가입 정보 확인</small></div>
+            <i aria-hidden="true">→</i>
+            <div><span>3</span><strong>저장</strong><small>사용자 생성</small></div>
+          </div>
+          <div className="beginner-promise">
+            <span aria-hidden="true">✓</span>
+            코드를 몰라도 괜찮아요. 한 단계씩 같이 살펴봐요.
+          </div>
+        </aside>
       </section>
 
       <section className="curriculum-section">

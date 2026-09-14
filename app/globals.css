@@ -253,6 +253,121 @@ a {
   box-shadow: var(--shadow);
 }
 
+.beginner-card {
+  position: relative;
+  padding: 40px 38px 32px;
+  border: 1px solid rgba(23, 34, 28, 0.13);
+  border-radius: 22px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.beginner-card::before {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  right: -32px;
+  top: -35px;
+  border-radius: 50%;
+  background: var(--purple);
+  z-index: -1;
+}
+
+.beginner-card h2 {
+  margin: 10px 0 18px;
+  font-size: 28px;
+  line-height: 1.35;
+  letter-spacing: -0.045em;
+}
+
+.goal-sentence {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  word-break: keep-all;
+}
+
+.goal-sentence strong {
+  color: var(--purple);
+}
+
+.mini-flow {
+  display: grid;
+  grid-template-columns: 1fr 18px 1fr 18px 1fr;
+  align-items: center;
+  gap: 5px;
+  margin-top: 30px;
+}
+
+.mini-flow > div {
+  min-height: 108px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f5f3ec;
+  text-align: center;
+}
+
+.mini-flow div > span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-bottom: 7px;
+  border-radius: 50%;
+  background: var(--lime);
+  font-family: var(--font-display), sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.mini-flow strong {
+  font-size: 13px;
+}
+
+.mini-flow small {
+  margin-top: 3px;
+  color: #8b928d;
+  font-size: 9px;
+}
+
+.mini-flow > i {
+  color: var(--purple);
+  font-family: var(--font-display), sans-serif;
+  font-size: 15px;
+  font-style: normal;
+  text-align: center;
+}
+
+.beginner-promise {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 24px;
+  padding: 13px 14px;
+  border-radius: 9px;
+  background: #ece9ff;
+  color: #554a9b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.beginner-promise span {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--purple);
+  color: white;
+  font-size: 10px;
+}
+
 .signup-card::before {
   content: "";
   position: absolute;
@@ -809,6 +924,39 @@ a {
   font-family: var(--font-display), sans-serif;
 }
 
+.auth-table-note {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 18px;
+  padding: 18px 22px;
+  border: 1px solid rgba(118, 103, 245, 0.22);
+  border-radius: 12px;
+  background: rgba(118, 103, 245, 0.07);
+}
+
+.auth-table-note > span {
+  flex: 0 0 auto;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--purple);
+  color: white;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.auth-table-note p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.auth-table-note strong,
+.auth-table-note b {
+  color: var(--ink);
+}
+
 .flow-section,
 .code-section {
   padding-block: 105px;
@@ -1088,6 +1236,10 @@ a {
   gap: 18px;
 }
 
+.code-explanation {
+  grid-row: 1 / 3;
+}
+
 .code-explanation > span {
   flex: 0 0 auto;
   display: grid;
@@ -1164,6 +1316,138 @@ a {
   font-size: 12px;
   line-height: 1.7;
   tab-size: 2;
+}
+
+.code-breakdown {
+  grid-column: 2;
+  padding: 18px 20px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.code-breakdown > strong {
+  color: var(--lime);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.code-breakdown dl {
+  margin: 13px 0 0;
+}
+
+.code-breakdown dl > div {
+  display: grid;
+  grid-template-columns: minmax(95px, 0.35fr) 1fr;
+  gap: 14px;
+  padding: 9px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.code-breakdown dt {
+  color: #dcd7ff;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.code-breakdown dd {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.try-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 470px;
+  gap: 85px;
+  align-items: center;
+  padding-block: 110px;
+}
+
+.try-copy > .section-number {
+  margin-bottom: 26px;
+}
+
+.try-copy h2 {
+  max-width: 540px;
+  margin: 10px 0 15px;
+  font-size: clamp(36px, 4.5vw, 52px);
+  line-height: 1.18;
+  letter-spacing: -0.055em;
+}
+
+.try-copy > p {
+  max-width: 560px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+  word-break: keep-all;
+}
+
+.try-checklist {
+  display: grid;
+  gap: 13px;
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.try-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.try-checklist li > span {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #e7e3ff;
+  color: #5649bd;
+  font-family: var(--font-display), sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.try-checklist strong {
+  display: block;
+  font-size: 13px;
+}
+
+.try-checklist p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.word-help {
+  margin-top: 28px;
+  padding: 17px 19px;
+  border-left: 3px solid var(--purple);
+  background: #e9e5d9;
+}
+
+.word-help > strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #5b4ecd;
+  font-size: 11px;
+}
+
+.word-help p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.word-help b {
+  color: var(--ink);
 }
 
 .trouble-section {
@@ -1469,6 +1753,11 @@ a {
     justify-self: center;
   }
 
+  .beginner-card {
+    width: min(100%, 560px);
+    justify-self: center;
+  }
+
   .timeline {
     grid-template-columns: repeat(2, 1fr);
     gap: 40px 20px;
@@ -1492,8 +1781,13 @@ a {
 
   .table-lesson,
   .practice-layout,
-  .quiz-layout {
+  .quiz-layout,
+  .try-section {
     grid-template-columns: 1fr;
+  }
+
+  .try-section {
+    gap: 55px;
   }
 
   .flow-diagram {
@@ -1517,6 +1811,12 @@ a {
   .code-lesson {
     grid-template-columns: 1fr;
     gap: 26px;
+  }
+
+  .code-explanation,
+  .code-breakdown {
+    grid-column: auto;
+    grid-row: auto;
   }
 }
 
@@ -1559,6 +1859,18 @@ a {
 
   .signup-card {
     padding: 28px 20px 22px;
+  }
+
+  .beginner-card {
+    padding: 30px 20px 24px;
+  }
+
+  .beginner-card::before {
+    right: -8px;
+  }
+
+  .beginner-card h2 {
+    font-size: 25px;
   }
 
   .signup-card::before {
@@ -1647,6 +1959,11 @@ a {
     padding: 26px 20px;
   }
 
+  .auth-table-note {
+    align-items: flex-start;
+    padding: 16px;
+  }
+
   .data-table-wrap {
     margin-right: -5px;
   }
@@ -1667,6 +1984,19 @@ a {
   .code-lesson,
   .quiz-card {
     padding: 24px 20px;
+  }
+
+  .code-breakdown dl > div {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .try-section {
+    padding-block: 70px;
+  }
+
+  .try-copy h2 {
+    font-size: 34px;
   }
 
   .code-window pre {
