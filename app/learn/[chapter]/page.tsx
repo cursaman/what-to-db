@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChapterComplete } from "@/components/chapter-complete";
 import { SignupCard } from "@/components/signup-card";
+import { TablePractice } from "@/components/table-practice";
 import { chapters, getChapter } from "@/lib/course";
 
 type Props = { params: Promise<{ chapter: string }> };
@@ -25,6 +26,12 @@ export default async function ChapterPage({ params }: Props) {
   const index = chapters.findIndex((item) => item.slug === slug);
   const previous = chapters[index - 1];
   const next = chapters[index + 1];
+  const takeaways: Record<string, string> = {
+    "database-basics": "테이블은 같은 종류의 정보를 모은 표, 행은 한 사람의 정보, 열은 정보의 종류예요.",
+    "supabase-setup": "Project URL은 프로젝트 주소이고 Publishable Key는 브라우저에서 쓰는 공개용 키예요.",
+    "connect-nextjs": ".env.local의 두 값을 읽어 Supabase 클라이언트를 만들어요.",
+    signup: "이메일과 비밀번호로 가입하고, 이름은 사용자 메타데이터에 함께 전달해요.",
+  };
 
   return (
     <article className="lesson-article">
@@ -36,6 +43,11 @@ export default async function ChapterPage({ params }: Props) {
       <p className="lesson-intro">{chapter.description}</p>
 
       <LessonBody slug={slug} />
+
+      <aside className="lesson-takeaway" aria-label="이번 챕터 요약">
+        <span>여기까지 기억해요</span>
+        <p>{takeaways[slug]}</p>
+      </aside>
 
       <ChapterComplete slug={slug} />
 
@@ -80,10 +92,7 @@ function DatabaseBasics() {
 
       <section>
         <h2>표에서 직접 찾아볼까요?</h2>
-        <div className="simple-table-wrap">
-          <table><caption>회원 테이블 예시</caption><thead><tr><th>id</th><th>이름</th><th>이메일</th></tr></thead><tbody><tr><td>1</td><td>민지</td><td>minji@example.com</td></tr><tr><td>2</td><td>준호</td><td>junho@example.com</td></tr></tbody></table>
-        </div>
-        <div className="check-question"><span>확인 질문</span><p>준호의 정보는 몇 번째 행에 있나요?</p><details><summary>정답 보기</summary><p><strong>두 번째 행</strong>에 있어요. 회원 한 명의 정보 묶음이 행 하나입니다.</p></details></div>
+        <TablePractice />
       </section>
     </div>
   );
@@ -111,6 +120,7 @@ function SupabaseSetup() {
         <h2>두 가지 연결 정보</h2>
         <div className="key-cards"><div><code>Project URL</code><strong>프로젝트 주소</strong><p>내 Supabase 프로젝트가 인터넷 어디에 있는지 알려줘요.</p></div><div><code>Publishable Key</code><strong>공개용 열쇠</strong><p>홈페이지에서 Supabase에 요청을 보낼 때 사용해요.</p></div></div>
         <div className="warning-card"><span>주의</span><p><strong>service_role 키는 절대 홈페이지 코드에 넣지 마세요.</strong> 관리자 권한이 있는 비밀 열쇠입니다.</p></div>
+        <div className="learning-note"><strong>확인해보세요</strong><p>Supabase 대시보드에서 Project URL과 Publishable Key를 찾았다면 이 챕터의 목표를 달성했어요. 이 페이지에 키를 입력할 필요는 없습니다.</p></div>
       </section>
     </div>
   );
@@ -146,14 +156,15 @@ function SignupLesson() {
     <div className="lesson-body">
       <section>
         <h2>회원가입 코드를 읽어봐요</h2>
-        <p>폼에서 받은 이메일과 비밀번호를 <code>signUp</code> 함수에 전달합니다.</p>
-        <CodeBlock filename="components/signup-card.tsx" code={`const { data, error } = await supabase.auth.signUp({\n  email,\n  password,\n})`} />
-        <div className="word-list"><p><code>signUp</code><span>새로운 사용자를 만드는 함수</span></p><p><code>await</code><span>Supabase에서 답이 올 때까지 기다리기</span></p><p><code>data / error</code><span>성공 결과와 실패 이유</span></p></div>
+        <p>폼에서 받은 이메일과 비밀번호를 <code>signUp</code> 함수에 전달합니다. 이름은 <code>display_name</code>이라는 사용자 정보로 함께 보냅니다.</p>
+        <CodeBlock filename="components/signup-card.tsx · 핵심 부분" code={`const { data, error } = await supabase.auth.signUp({\n  email: email.trim(),\n  password,\n  options: {\n    data: { display_name: name.trim() },\n    emailRedirectTo: window.location.origin,\n  },\n})`} />
+        <div className="word-list"><p><code>signUp</code><span>새 사용자를 만드는 요청</span></p><p><code>display_name</code><span>입력한 이름을 보관하는 사용자 메타데이터</span></p><p><code>emailRedirectTo</code><span>이메일 확인 후 돌아올 주소</span></p><p><code>data / error</code><span>요청 결과와 오류</span></p></div>
       </section>
 
       <section>
         <h2>이제 직접 가입해보세요</h2>
-        <p>이름, 이메일, 6자 이상의 비밀번호를 입력하고 결과 메시지를 확인합니다.</p>
+        <p>이름, 이메일, 6자 이상의 비밀번호를 입력하고 결과 메시지를 확인합니다. 버튼을 누르면 실제 Supabase 프로젝트에 계정 생성 요청을 보냅니다.</p>
+        <div className="learning-note"><strong>입력한 값은 어디로 갈까요?</strong><p>이메일과 비밀번호는 Supabase Auth로 전달됩니다. 이름은 사용자의 <code>display_name</code> 메타데이터로 전달되며, 이 사이트의 별도 회원 테이블에는 저장하지 않습니다.</p></div>
         <div className="signup-practice"><SignupCard /></div>
       </section>
 
