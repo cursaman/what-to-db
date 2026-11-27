@@ -7,13 +7,17 @@ export default function Home() {
     <main className="home-page">
       <header className="home-header page-width">
         <CourseLogo />
-        <span>초보자를 위한 데이터베이스 수업</span>
+        <nav aria-label="주요 메뉴">
+          <a href="#course-outline">수업 안내</a>
+          <Link href="/learn/database-basics">첫 수업</Link>
+          <Link className="header-cta" href="/learn/signup">회원가입 실습 ↗</Link>
+        </nav>
       </header>
 
       <section className="course-hero page-width">
         <div className="course-hero-copy">
           <span className="course-label">4주차 · 마지막 수업</span>
-          <h1>홈페이지를 만들며<br />데이터베이스를 배워요</h1>
+          <h1>만들면서 배우는<br /><em>데이터베이스.</em></h1>
           <p>
             어려운 설명부터 외우지 않아도 괜찮아요. Supabase로 회원가입을
             직접 만들면서 데이터가 어디로 가고, 어떻게 저장되는지 알아봅니다.
@@ -42,7 +46,7 @@ export default function Home() {
         </aside>
       </section>
 
-      <section className="course-outline page-width">
+      <section className="course-outline page-width" id="course-outline">
         <div className="outline-heading">
           <div>
             <span>COURSE OUTLINE</span>
