@@ -168,6 +168,15 @@ function ConnectNextjs() {
 function SignupLesson() {
   return (
     <div className="lesson-body">
+      <section className="signup-readiness">
+        <h2>실습 전에 준비됐는지 확인해요</h2>
+        <p>내 Supabase 프로젝트로 직접 실습하려면 아래 두 단계를 먼저 마쳐주세요. 이 페이지로 바로 왔다면 2장부터 시작하면 됩니다.</p>
+        <ol className="instruction-list">
+          <li><span>1</span><div><strong>Supabase 프로젝트 만들기</strong><p><Link href="/learn/supabase-setup">2장 Supabase 준비하기</Link>에서 Project URL과 Publishable Key를 찾습니다.</p></div></li>
+          <li><span>2</span><div><strong>홈페이지와 연결하기</strong><p><Link href="/learn/connect-nextjs">3장 Next.js와 연결하기</Link>를 따라 환경변수를 설정합니다.</p></div></li>
+        </ol>
+        <p className="signup-readiness-note">수업 사이트에서 실습할 때는 배포된 사이트가 Supabase에 연결되어 있어야 해요. 자신의 프로젝트로 연습한다면 로컬에서 실행한 홈페이지를 사용하세요.</p>
+      </section>
       <section>
         <h2>회원가입 코드를 읽어봐요</h2>
         <p>폼에서 받은 이메일과 비밀번호를 <code>signUp</code> 함수에 전달합니다. 이름은 <code>display_name</code>이라는 사용자 정보로 함께 보냅니다.</p>

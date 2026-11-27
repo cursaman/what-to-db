@@ -674,3 +674,32 @@ body { background: var(--background); }
   .course-outline { padding-block: 75px; }
   .chapter-list h3 { font-size: 18px; }
 }
+
+/* Reading comfort and explicit progress guidance. */
+.course-progress .progress-explainer { margin: 9px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.course-sidebar-title span, .course-sidebar nav small, .sidebar-help p { font-size: 12px; }
+.course-progress > div:first-child, .course-sidebar nav strong, .sidebar-help strong { font-size: 13px; }
+.lesson-kicker, .term-grid span, .key-cards code, .word-list code, .eyebrow { font-size: 12px; }
+.lesson-body section > p, .lesson-body p code, .term-grid p, .crud-grid p, .analogy-card p,
+.key-cards p, .instruction-list p, .warning-card p, .word-list span, .checklist-card p,
+.lesson-navigation strong, .signup-card .field-group label, .signup-card .label-row span,
+.agree-row, .form-message, .security-note { font-size: 14px; }
+.lesson-code pre { font-size: 14px; }
+.lesson-code div span, .step-badge, .lesson-navigation small { font-size: 12px; }
+.chapter-list p, .chapter-list small, .outline-heading p, .home-footer p { font-size: 14px; }
+.summary-top span, .summary-flow strong, .hero-actions > span { font-size: 14px; }
+.summary-flow small { font-size: 12px; }
+.practice-label, .lesson-takeaway > span { font-size: 13px; }
+.signup-readiness { padding: 26px; border: 1px solid #edb45d; border-radius: 12px; background: #fff4e4; }
+.signup-readiness .instruction-list { gap: 10px; }
+.signup-readiness .instruction-list li { background: #fffdfa; }
+.signup-readiness a { color: var(--blue-dark); font-weight: 800; text-underline-offset: 3px; }
+.signup-readiness .signup-readiness-note { margin-top: 18px; font-size: 13px; }
+@media (max-width: 900px) {
+  .course-progress { display: block; margin: 0 9px 14px; }
+  .course-progress .progress-explainer { max-width: 500px; }
+}
+@media (max-width: 600px) {
+  .signup-readiness { padding: 19px; }
+  .lesson-code pre { font-size: 12px; }
+}

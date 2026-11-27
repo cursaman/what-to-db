@@ -18,9 +18,10 @@ export function CourseSidebar() {
         <strong>Supabase 회원가입</strong>
       </div>
 
-      <div className="course-progress" aria-label={`학습 진행률 ${percent}%`}>
-        <div><span>학습 진행률</span><strong>{percent}%</strong></div>
+      <div className="course-progress" aria-label={`직접 표시한 학습 완료 ${percent}%`}>
+        <div><span>학습 완료 표시</span><strong>{percent}%</strong></div>
         <div className="progress-track"><i style={{ width: `${percent}%` }} /></div>
+        <p className="progress-explainer">각 챕터의 완료 버튼을 누르면 올라가요. 실습 성공 여부와는 별개예요.</p>
       </div>
 
       <nav aria-label="수업 목차">
