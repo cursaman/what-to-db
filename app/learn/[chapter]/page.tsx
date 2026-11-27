@@ -108,6 +108,12 @@ function DatabaseBasics() {
         <div className="learning-note"><strong>이번 수업에서 실제로 하는 작업</strong><p>마지막 챕터의 회원가입은 새 사용자를 만드는 Create에 해당해요. Read, Update, Delete는 개념만 배웁니다. 이 페이지의 연습은 실제 데이터베이스에 요청을 보내지 않아요.</p></div>
         <CrudPractice />
       </section>
+
+      <section>
+        <h2>회원 한 명을 어떻게 구별할까요?</h2>
+        <p>이름은 같은 사람이 있을 수 있어요. 그래서 표에는 각 사람을 구별하는 <code>id</code> 같은 고유한 값이 필요합니다. 앞의 예시에서 민지는 1, 준호는 2로 구별해요.</p>
+        <div className="learning-note"><strong>생각해보기</strong><p>준호의 이메일을 바꿀 때 이름만 보고 찾으면 같은 이름의 다른 사람을 바꿀 수도 있어요. 고유한 값으로 정확한 행을 찾은 뒤 수정해야 합니다.</p></div>
+      </section>
     </div>
   );
 }
@@ -136,6 +142,14 @@ function SupabaseSetup() {
         <div className="warning-card"><span>주의</span><p><strong>service_role 키는 절대 홈페이지 코드에 넣지 마세요.</strong> 관리자 권한이 있는 비밀 열쇠입니다.</p></div>
         <div className="learning-note"><strong>확인해보세요</strong><p>Supabase 대시보드에서 Project URL과 Publishable Key를 찾았다면 이 챕터의 목표를 달성했어요. 이 페이지에 키를 입력할 필요는 없습니다.</p></div>
       </section>
+      <section>
+        <h2>헷갈리기 쉬운 두 비밀번호</h2>
+        <div className="compare-grid">
+          <div><strong>프로젝트를 만들 때 정한 비밀번호</strong><p>프로젝트 설정 과정에서 쓰는 값이에요. 홈페이지의 가입 폼에 입력하지 않습니다.</p></div>
+          <div><strong>회원가입 폼의 비밀번호</strong><p>새 사용자가 자신의 계정에 사용할 값이에요. Supabase Auth로 전달됩니다.</p></div>
+        </div>
+        <div className="learning-note"><strong>다음 장으로 가기 전</strong><p>Project URL과 Publishable Key가 어디에 있는지 확인하세요. 값을 이 페이지에 붙여 넣거나 다른 사람에게 보낼 필요는 없습니다.</p></div>
+      </section>
     </div>
   );
 }
@@ -160,6 +174,15 @@ function ConnectNextjs() {
       <section>
         <h2>연결이 안 된다면?</h2>
         <div className="checklist-card"><p><span>✓</span> 파일 이름이 정확히 <code>.env.local</code>인지 확인하기</p><p><span>✓</span> 값 앞뒤에 따옴표나 빈칸을 넣지 않았는지 확인하기</p><p><span>✓</span> 파일을 만든 뒤 개발 서버를 다시 시작하기</p></div>
+      </section>
+      <section>
+        <h2>코드가 값을 읽는 순서</h2>
+        <ol className="instruction-list">
+          <li><span>1</span><div><strong>설정값을 적어요</strong><p><code>.env.local</code>에 프로젝트 주소와 공개용 키를 각각 한 줄씩 적습니다.</p></div></li>
+          <li><span>2</span><div><strong>코드가 설정값을 읽어요</strong><p><code>process.env</code>가 이름에 맞는 값을 가져옵니다. <code>NEXT_PUBLIC_</code>가 붙은 값은 브라우저 코드에서도 사용할 수 있어요.</p></div></li>
+          <li><span>3</span><div><strong>연결 도구를 만들어요</strong><p><code>createClient</code>가 두 값을 받아 홈페이지에서 사용할 Supabase 클라이언트를 만듭니다.</p></div></li>
+        </ol>
+        <div className="learning-note"><strong>이 사이트의 실제 코드</strong><p>수업의 짧은 예제와 달리 실제 연결 파일은 값이 없을 때 클라이언트를 만들지 않습니다. 그래서 설정 전에도 수업 화면을 볼 수 있어요.</p></div>
       </section>
     </div>
   );
@@ -195,6 +218,15 @@ function SignupLesson() {
         <h2>저장된 사용자를 확인해요</h2>
         <ol className="instruction-list compact"><li><span>1</span><div><strong>Supabase 대시보드 열기</strong></div></li><li><span>2</span><div><strong>Authentication 메뉴 선택</strong></div></li><li><span>3</span><div><strong>Users에서 가입 이메일 확인</strong></div></li></ol>
         <div className="analogy-card"><span aria-hidden="true">✓</span><p><strong>여기까지 보이면 성공이에요.</strong><br />회원가입 폼의 정보가 Supabase Auth를 거쳐 새로운 사용자로 저장됐습니다.</p></div>
+      </section>
+      <section>
+        <h2>결과 메시지를 읽어봐요</h2>
+        <div className="result-grid">
+          <div><strong>가입이 완료됐어요</strong><p>가입 요청이 성공하고 바로 사용할 세션이 만들어진 상태예요.</p></div>
+          <div><strong>이메일 확인 링크를 눌러주세요</strong><p>요청은 처리됐지만 이메일 확인이 남아 있어요. 메일함을 확인하세요.</p></div>
+          <div><strong>설정값을 먼저 입력해주세요</strong><p>홈페이지에 Supabase URL 또는 Publishable Key가 설정되지 않았어요. 3장의 연결 단계를 확인하세요.</p></div>
+          <div><strong>회원가입에 실패했습니다</strong><p>입력값이나 프로젝트 설정을 다시 확인하세요. 화면에 표시된 오류 내용을 함께 읽어보세요.</p></div>
+        </div>
       </section>
     </div>
   );

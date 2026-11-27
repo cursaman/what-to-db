@@ -46,6 +46,18 @@ export default function Home() {
         </aside>
       </section>
 
+      <section className="home-learning-goals page-width" aria-labelledby="learning-goals-title">
+        <div>
+          <span>이 수업을 마치면</span>
+          <h2 id="learning-goals-title">회원가입이 저장되는 흐름을<br />내 말로 설명할 수 있어요.</h2>
+        </div>
+        <ul>
+          <li><strong>01</strong><span>테이블·행·열과 CRUD를 구분해요.</span></li>
+          <li><strong>02</strong><span>홈페이지와 Supabase를 연결하는 값을 찾아요.</span></li>
+          <li><strong>03</strong><span>가입 요청과 결과 메시지가 뜻하는 바를 확인해요.</span></li>
+        </ul>
+      </section>
+
       <section className="course-outline page-width" id="course-outline">
         <div className="outline-heading">
           <div>
