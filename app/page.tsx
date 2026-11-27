@@ -22,7 +22,7 @@ export default function Home() {
             <Link className="primary-link" href="/learn/database-basics">
               첫 챕터 시작하기 <span aria-hidden="true">→</span>
             </Link>
-            <span>총 4개 챕터 · 약 100분</span>
+            <span>총 4개 챕터 · 약 105분</span>
           </div>
         </div>
 

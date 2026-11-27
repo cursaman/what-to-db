@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChapterComplete } from "@/components/chapter-complete";
+import { CrudPractice } from "@/components/crud-practice";
 import { SignupCard } from "@/components/signup-card";
 import { TablePractice } from "@/components/table-practice";
 import { chapters, getChapter } from "@/lib/course";
@@ -27,7 +28,7 @@ export default async function ChapterPage({ params }: Props) {
   const previous = chapters[index - 1];
   const next = chapters[index + 1];
   const takeaways: Record<string, string> = {
-    "database-basics": "테이블은 같은 종류의 정보를 모은 표, 행은 한 사람의 정보, 열은 정보의 종류예요.",
+    "database-basics": "테이블은 정보를 모은 표예요. 데이터를 만들고, 읽고, 바꾸고, 지우는 네 가지 작업을 CRUD라고 해요.",
     "supabase-setup": "Project URL은 프로젝트 주소이고 Publishable Key는 브라우저에서 쓰는 공개용 키예요.",
     "connect-nextjs": ".env.local의 두 값을 읽어 Supabase 클라이언트를 만들어요.",
     signup: "이메일과 비밀번호로 가입하고, 이름은 사용자 메타데이터에 함께 전달해요.",
@@ -93,6 +94,19 @@ function DatabaseBasics() {
       <section>
         <h2>표에서 직접 찾아볼까요?</h2>
         <TablePractice />
+      </section>
+
+      <section>
+        <h2>데이터에 하는 네 가지 일, CRUD</h2>
+        <p>데이터를 저장한 뒤에는 새로 만들고, 찾아보고, 고치고, 지울 수 있어요. 각 영어 단어의 첫 글자를 모아 <strong>CRUD</strong>라고 부릅니다.</p>
+        <div className="crud-grid">
+          <div><span>C · Create</span><strong>생성</strong><p>새 회원을 등록해요.</p></div>
+          <div><span>R · Read</span><strong>조회</strong><p>등록된 회원을 찾아봐요.</p></div>
+          <div><span>U · Update</span><strong>수정</strong><p>회원의 이름을 바꿔요.</p></div>
+          <div><span>D · Delete</span><strong>삭제</strong><p>회원 정보를 지워요.</p></div>
+        </div>
+        <div className="learning-note"><strong>이번 수업에서 실제로 하는 작업</strong><p>마지막 챕터의 회원가입은 새 사용자를 만드는 Create에 해당해요. Read, Update, Delete는 개념만 배웁니다. 이 페이지의 연습은 실제 데이터베이스에 요청을 보내지 않아요.</p></div>
+        <CrudPractice />
       </section>
     </div>
   );

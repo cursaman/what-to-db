@@ -3,8 +3,8 @@ export const chapters = [
     slug: "database-basics",
     number: 1,
     title: "데이터베이스 이해하기",
-    description: "테이블, 행, 열을 일상적인 표와 비교하며 배워요.",
-    duration: "15분",
+    description: "테이블, 행, 열과 CRUD를 일상적인 예시로 배워요.",
+    duration: "20분",
   },
   {
     slug: "supabase-setup",
